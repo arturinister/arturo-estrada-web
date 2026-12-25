@@ -1,15 +1,22 @@
 
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
+import Stats from "../components/Stats.astro";
+import { profile } from "../data/profile";
 ---
 
 <BaseLayout
-  title="Arturo Estrada De León | Software Engineer"
+  title={`${profile.name} | Software Engineer`}
   description="Desarrollo profesional de aplicaciones iOS, Android y soluciones web a la medida."
   lang="es"
 >
-  <main>
+  <Header />
+
+  <main id="inicio">
     <Hero />
+    <Stats />
   </main>
+
 </BaseLayout>
