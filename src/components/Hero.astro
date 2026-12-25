@@ -1,0 +1,100 @@
+
+---
+const name = "Arturo Estrada De León";
+---
+
+<section class="hero">
+  <div class="container">
+
+    <p class="eyebrow">
+      {name}
+    </p>
+
+    <h1>
+      Ingeniería de software.
+      <span>Experiencias digitales.</span>
+    </h1>
+
+    <p class="description">
+      Desarrollo aplicaciones para iOS, Android
+      y plataformas web a la medida, combinando
+      tecnología, experiencia y diseño.
+    </p>
+
+    <div class="actions">
+      <a
+        class="button"
+        href="https://apps.apple.com/us/developer/arturo-estrada-de-leon/id1030569527"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Explorar mis aplicaciones
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 85svh;
+    display: flex;
+    align-items: center;
+    padding: 100px 0;
+    background: radial-gradient(
+      ellipse at 85% 20%,
+      rgba(37, 99, 235, 0.15),
+      transparent 55%
+    );
+  }
+
+  .eyebrow {
+    color: var(--color-accent);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    max-width: 1000px;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--color-accent);
+  }
+
+  .description {
+    max-width: 650px;
+    margin-top: 28px;
+    color: var(--color-text-secondary);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 36px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 24px;
+    border-radius: 10px;
+    background: var(--color-primary);
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .button:hover {
+    background: #1d4ed8;
+  }
+</style>
