@@ -1,0 +1,157 @@
+
+---
+import type catalog from "../data/apps.json";
+
+type App = (typeof catalog.apps)[number];
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+
+function formatDate(value: string): string {
+  if (!value || Number.isNaN(Date.parse(value))) {
+    return "No disponible";
+  }
+
+  return new Intl.DateTimeFormat("es", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC"
+  }).format(new Date(value));
+}
+---
+
+<article class="app-card">
+
+  {app.artworkUrl && (
+    <img
+      class="app-icon"
+      src={app.artworkUrl}
+      alt=""
+      width="88"
+      height="88"
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+
+  <div class="app-info">
+    <h3>{app.name}</h3>
+
+    <p class="category">
+      {app.category}
+    </p>
+  </div>
+
+  <div class="app-dates">
+    <p>
+      <span>Publicación</span>
+      <time datetime={app.releaseDate}>
+        {formatDate(app.releaseDate)}
+      </time>
+    </p>
+
+    <p>
+      <span>Actualización</span>
+      <time datetime={app.updatedDate}>
+        {formatDate(app.updatedDate)}
+      </time>
+    </p>
+  </div>
+
+  <a
+    class="store-link"
+    href={app.appStoreUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label={`Descargar ${app.name} en App Store`}
+  >
+    <img
+      src="/badges/app-store-es.svg"
+      alt="Descargar en App Store"
+      class="store-badge"
+      loading="lazy"
+    />
+  </a>
+
+</article>
+
+<style>
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    height: 100%;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    transition: border-color 0.25s ease;
+  }
+
+  .app-card:hover {
+    border-color: var(--color-accent);
+  }
+
+  .app-icon {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .app-info {
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    line-height: 1.4;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .category {
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+    margin-top: 6px;
+  }
+
+  .app-dates {
+    width: 100%;
+    margin: auto 0 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .app-dates p {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    margin-bottom: 8px;
+    font-size: 0.75rem;
+  }
+
+  .app-dates span {
+    color: var(--color-text-secondary);
+  }
+
+  .app-dates time {
+    color: var(--color-text);
+  }
+
+  .store-link {
+    display: inline-block;
+    margin-top: 8px;
+  }
+
+  .store-badge {
+    height: 40px;
+    width: auto;
+  }
+</style>
