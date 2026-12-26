@@ -1,7 +1,7 @@
 
 ---
-const appStoreUrl =
-  "https://apps.apple.com/us/developer/arturo-estrada-de-leon/id1030569527";
+import { profile } from "../data/profile";
+const appStoreUrl = profile.appStoreUrl;
 ---
 
 <header class="header">
@@ -23,6 +23,7 @@ const appStoreUrl =
     <nav aria-label="Navegación principal">
       <a href="#inicio">Inicio</a>
       <a href="#experiencia">Experiencia</a>
+      <a href="#servicios">Servicios</a>
 
       <a
         href={appStoreUrl}
