@@ -1,0 +1,77 @@
+
+---
+import ProjectCard from "./ProjectCard.astro";
+import { projects } from "../data/projects";
+---
+
+<section
+  id="proyectos"
+  class="projects-section"
+  aria-labelledby="projects-title"
+>
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2 id="projects-title">
+        Proyectos destacados
+      </h2>
+
+      <p>
+        Una selección de proyectos que representan
+        mi experiencia en desarrollo de aplicaciones
+        móviles, integración de servicios y creación
+        de productos digitales.
+      </p>
+
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .projects-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-heading {
+    max-width: 760px;
+    margin-bottom: 48px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.04em;
+    line-height: 1.2;
+  }
+
+  .section-heading p {
+    color: var(--color-text-secondary);
+    margin-top: 16px;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 800px) {
+    .projects-section {
+      padding: 64px 0;
+    }
+
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
