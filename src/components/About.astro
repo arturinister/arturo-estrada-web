@@ -1,0 +1,261 @@
+
+---
+import { profile } from "../data/profile";
+import { career } from "../data/experience";
+
+const highlights = [
+  "Ingeniería y desarrollo de software",
+  "Desarrollo de aplicaciones móviles",
+  "Liderazgo y coordinación de equipos",
+  "Docencia universitaria e investigación"
+];
+---
+
+<section
+  id="sobre-mi"
+  class="about-section"
+  aria-labelledby="about-title"
+>
+  <div class="container">
+
+    <div class="about-grid">
+
+      <div class="about-profile">
+
+        <p class="eyebrow">Perfil profesional</p>
+
+        <h2 id="about-title">
+          Tecnología, experiencia
+          <span>y visión de producto.</span>
+        </h2>
+
+        <div class="biography">
+
+          <p>
+            Soy {profile.name}, Ingeniero de Sistemas
+            Informáticos y desarrollador de software
+            especializado en aplicaciones móviles.
+          </p>
+
+          <p>
+            Desde 2016 desarrollo productos para el
+            ecosistema Apple, combinando experiencia
+            técnica, creatividad y una visión orientada
+            a las necesidades de los usuarios.
+          </p>
+
+          <p>
+            Mi trayectoria incluye el desarrollo
+            independiente de aplicaciones, proyectos
+            institucionales, coordinación de equipos,
+            investigación aplicada y docencia
+            universitaria.
+          </p>
+
+          <p>
+            Mi enfoque consiste en transformar
+            requerimientos e ideas en soluciones
+            digitales funcionales, mantenibles
+            y orientadas a generar valor.
+          </p>
+
+        </div>
+
+        <ul class="highlights">
+          {highlights.map((highlight) => (
+            <li>
+              <span aria-hidden="true">✓</span>
+              {highlight}
+            </li>
+          ))}
+        </ul>
+
+      </div>
+
+      <div class="career">
+
+        <h3>Trayectoria profesional</h3>
+
+        <ol class="timeline">
+          {career.map((milestone) => (
+            <li class="timeline-item">
+
+              <div class="timeline-content">
+
+                <p class="period">
+                  {milestone.period}
+                </p>
+
+                <h4>{milestone.title}</h4>
+
+                {milestone.organization && (
+                  <p class="organization">
+                    {milestone.organization}
+                  </p>
+                )}
+
+                <p class="milestone-description">
+                  {milestone.description}
+                </p>
+
+              </div>
+
+            </li>
+          ))}
+        </ol>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 72px;
+    align-items: start;
+  }
+
+  .eyebrow {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+  h2 span {
+    display: block;
+    color: var(--color-accent);
+  }
+
+  .biography {
+    margin-top: 28px;
+  }
+
+  .biography p {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 18px;
+  }
+
+  .highlights {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
+    display: grid;
+    gap: 12px;
+  }
+
+  .highlights li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+
+  .highlights span {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .career {
+    padding: 32px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .career h3 {
+    font-size: 1.4rem;
+    letter-spacing: -0.025em;
+    margin-bottom: 28px;
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 24px;
+    border-left: 1px solid var(--color-border);
+  }
+
+  .timeline-item {
+    position: relative;
+    padding-bottom: 32px;
+  }
+
+  .timeline-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 7px;
+    width: 11px;
+    height: 11px;
+    background: var(--color-accent);
+    border-radius: 50%;
+  }
+
+  .period {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .organization {
+    color: var(--color-text);
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+
+  .milestone-description {
+    margin-top: 10px;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .about-section {
+      padding: 64px 0;
+    }
+
+    .career {
+      padding: 24px;
+    }
+  }
+</style>
