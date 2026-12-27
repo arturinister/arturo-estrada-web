@@ -1,16 +1,24 @@
 
 ---
 import { profile } from "../data/profile";
+import { getTranslations } from "../i18n/ui";
+import type { Language } from "../i18n/ui";
+import { navigation } from "../i18n/navigation";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+const t = getTranslations(lang);
 
 const year = new Date().getFullYear();
 
-const navigation = [
-  { label: "Servicios", href: "#servicios" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Aplicaciones", href: "#aplicaciones" },
-  { label: "Sobre mí", href: "#sobre-mi" },
-  { label: "Contacto", href: "#contacto" }
-];
+const footerNavigation = navigation.filter(
+  (item) =>
+    item.key !== "home" &&
+    item.key !== "experience"
+);
 ---
 
 <footer class="footer">
@@ -24,23 +32,21 @@ const navigation = [
         <a
           class="brand"
           href="#inicio"
-          aria-label="Ir al inicio"
+          aria-label={t.footer.home}
         >
           <span class="brand-icon">AE</span>
           <span>{profile.shortName}</span>
         </a>
 
-        <p>
-          Software Engineer &amp; App Developer
-        </p>
+        <p>{profile.title}</p>
 
       </div>
 
-      <nav aria-label="Navegación del pie de página">
+      <nav aria-label={t.footer.navigation}>
 
-        {navigation.map((item) => (
+        {footerNavigation.map((item) => (
           <a href={item.href}>
-            {item.label}
+            {t.nav[item.key]}
           </a>
         ))}
 
@@ -82,11 +88,11 @@ const navigation = [
 
       <p>
         © {year} {profile.name}.
-        Todos los derechos reservados.
+        {t.footer.copyright}
       </p>
 
       <a href="#inicio">
-        Volver al inicio ↑
+        {t.footer.backToTop} ↑
       </a>
 
     </div>
@@ -94,6 +100,7 @@ const navigation = [
   </div>
 
 </footer>
+
 
 <style>
   .footer {

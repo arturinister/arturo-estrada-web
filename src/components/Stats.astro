@@ -2,22 +2,55 @@
 ---
 import { profile } from "../data/profile";
 
+import {
+  getTranslations,
+  locales
+} from "../i18n/ui";
+
+import type { Language } from "../i18n/ui";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+
+const t = getTranslations(lang);
+
+const numberFormat = new Intl.NumberFormat(
+  locales[lang]
+);
+
+const downloadFormat = new Intl.NumberFormat(
+  locales[lang],
+  {
+    maximumFractionDigits: 1
+  }
+);
+
 const stats = [
   {
-    value: profile.stats.publishedApps.toString(),
-    label: "Aplicaciones iOS publicadas"
+    value: numberFormat.format(
+      profile.stats.publishedApps
+    ),
+    label: t.stats.publishedApps
   },
   {
-    value: `${profile.stats.totalDownloads / 1000000}M+`,
-    label: "Descargas acumuladas"
+    value: `${downloadFormat.format(
+      profile.stats.totalDownloads / 1000000
+    )}M+`,
+    label: t.stats.downloads
   },
   {
-    value: profile.stats.countries.toString(),
-    label: "Países y regiones alcanzados"
+    value: numberFormat.format(
+      profile.stats.countries
+    ),
+    label: t.stats.countries
   },
   {
-    value: profile.stats.iosDevelopmentSince.toString(),
-    label: "Desarrollando para iOS desde"
+    value:
+      profile.stats.iosDevelopmentSince.toString(),
+    label: t.stats.since
   }
 ];
 ---
@@ -30,18 +63,20 @@ const stats = [
   <div class="container">
 
     <div class="section-heading">
+
       <h2 id="stats-title">
-        Experiencia demostrada en cifras
+        {t.stats.title}
       </h2>
 
-      <p>
-        Productos digitales con alcance internacional.
-      </p>
+      <p>{t.stats.subtitle}</p>
+
     </div>
 
     <div class="stats-grid">
+
       {stats.map((stat) => (
         <article class="stat-card">
+
           <span class="stat-value">
             {stat.value}
           </span>
@@ -49,17 +84,19 @@ const stats = [
           <p class="stat-label">
             {stat.label}
           </p>
+
         </article>
       ))}
+
     </div>
 
     <p class="stats-note">
-      Cifras históricas acumuladas de mi trayectoria
-      como desarrollador independiente.
+      {t.stats.note}
     </p>
 
   </div>
 </section>
+
 
 <style>
   .stats-section {

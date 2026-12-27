@@ -1,38 +1,51 @@
 
 ---
-const name = "Arturo Estrada De León";
+import { profile } from "../data/profile";
+import { getTranslations } from "../i18n/ui";
+import type { Language } from "../i18n/ui";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <section class="hero">
   <div class="container">
 
     <p class="eyebrow">
-      {name}
+      {profile.name}
     </p>
 
     <h1>
-      Ingeniería de software.
-      <span>Experiencias digitales.</span>
+      {t.hero.title}
+      <span>{t.hero.subtitle}</span>
     </h1>
 
     <p class="description">
-      Desarrollo aplicaciones para iOS, Android
-      y plataformas web a la medida, combinando
-      tecnología, experiencia y diseño.
+      {t.hero.description}
     </p>
 
     <div class="actions">
-        <a class="button" href="#contacto">
-            Hablemos de tu proyecto
-        </a>
 
-        <a class="button-secondary" href="#aplicaciones">
-            Explorar mis aplicaciones
-        </a>
+      <a class="button" href="#contacto">
+        {t.hero.contactButton}
+      </a>
+
+      <a
+        class="button-secondary"
+        href="#aplicaciones"
+      >
+        {t.hero.portfolioButton}
+      </a>
+
     </div>
 
   </div>
 </section>
+
 
 <style>
   .hero {
@@ -118,7 +131,5 @@ const name = "Arturo Estrada De León";
   border-color: var(--color-accent);
   background: var(--color-surface);
 }
-
-
 
 </style>

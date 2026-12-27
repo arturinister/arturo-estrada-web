@@ -1,7 +1,16 @@
 
 ---
 import { profile } from "../data/profile";
-const appStoreUrl = profile.appStoreUrl;
+import { getTranslations } from "../i18n/ui";
+import type { Language } from "../i18n/ui";
+import { navigation } from "../i18n/navigation";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+const t = getTranslations(lang);
 ---
 
 <header class="header">
@@ -10,28 +19,34 @@ const appStoreUrl = profile.appStoreUrl;
     <a
       href="#inicio"
       class="brand"
-      aria-label="Arturo Estrada - Inicio"
+      aria-label={`${profile.shortName} - ${t.nav.home}`}
     >
       <span class="brand-icon">AE</span>
 
       <div class="brand-text">
-        <span class="brand-name">Arturo Estrada</span>
-        <span class="brand-role">Software Engineer</span>
+        <span class="brand-name">
+          {profile.shortName}
+        </span>
+
+        <span class="brand-role">
+          Software Engineer
+        </span>
       </div>
     </a>
 
-    <nav aria-label="Navegación principal">
-      <a href="#inicio">Inicio</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#aplicaciones">Aplicaciones</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#contacto">Contacto</a>
+    <nav aria-label={t.nav.label}>
+
+      {navigation.map((item) => (
+        <a href={item.href}>
+          {t.nav[item.key]}
+        </a>
+      ))}
+
     </nav>
 
   </div>
 </header>
+
 
 <style>
   .header {

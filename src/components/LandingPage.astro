@@ -1,0 +1,52 @@
+
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+import Header from "./Header.astro";
+import Hero from "./Hero.astro";
+import Stats from "./Stats.astro";
+import Services from "./Services.astro";
+import FeaturedProjects from "./FeaturedProjects.astro";
+import AppPortfolio from "./AppPortfolio.astro";
+import About from "./About.astro";
+import WorkProcess from "./WorkProcess.astro";
+import Contact from "./Contact.astro";
+import Footer from "./Footer.astro";
+
+import { profile } from "../data/profile";
+import { getTranslations } from "../i18n/ui";
+import type { Language } from "../i18n/ui";
+
+interface Props {
+  lang: Language;
+}
+
+const { lang } = Astro.props;
+const t = getTranslations(lang);
+---
+
+<BaseLayout
+  title={`${profile.name} | Software Engineer`}
+  description={t.seo.description}
+  lang={lang}
+>
+
+  <Header lang={lang} />
+
+  <main id="inicio">
+
+    <Hero lang={lang} />
+    <Stats lang={lang} />
+
+    <Services />
+    <FeaturedProjects />
+    <AppPortfolio />
+    <About />
+    <WorkProcess />
+    <Contact />
+
+  </main>
+
+  <Footer lang={lang} />
+
+</BaseLayout>
