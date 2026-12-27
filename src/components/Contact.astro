@@ -1,0 +1,207 @@
+
+---
+import { profile } from "../data/profile";
+
+const contact = profile.contact;
+---
+
+<section
+  id="contacto"
+  class="contact-section"
+  aria-labelledby="contact-title"
+>
+  <div class="container">
+
+    <div class="contact-panel">
+
+      <div class="contact-content">
+
+        <h2 id="contact-title">
+          Construyamos algo
+          <span>extraordinario.</span>
+        </h2>
+
+        <p class="description">
+          Si tienes una idea para una aplicación,
+          necesitas una solución digital personalizada
+          o deseas conversar sobre una colaboración
+          profesional, estaré encantado de conocerte.
+        </p>
+
+        {contact.email && (
+          <a
+            class="contact-button"
+            href={`mailto:${contact.email}`}
+          >
+            Hablemos
+            <span aria-hidden="true">↗</span>
+          </a>
+        )}
+
+      </div>
+
+      <div class="contact-details">
+
+        {contact.email && (
+          <div class="contact-item">
+            <span class="label">Correo electrónico</span>
+
+            <a href={`mailto:${contact.email}`}>
+              {contact.email}
+            </a>
+          </div>
+        )}
+
+        {contact.linkedinUrl && (
+          <div class="contact-item">
+            <span class="label">LinkedIn</span>
+
+            <a
+              href={contact.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Conectar profesionalmente ↗
+            </a>
+          </div>
+        )}
+
+        <div class="contact-item">
+          <span class="label">GitHub</span>
+
+          <a
+            href={contact.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Explorar mi código ↗
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <span class="label">Ubicación</span>
+          <p>{profile.location}</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact-panel {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 64px;
+    padding: 64px;
+
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+
+    background:
+      radial-gradient(
+        ellipse at top left,
+        rgba(37, 99, 235, 0.14),
+        transparent 65%
+      ),
+      var(--color-surface);
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+  }
+
+  h2 span {
+    display: block;
+    color: var(--color-accent);
+  }
+
+  .description {
+    margin-top: 24px;
+    max-width: 560px;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+  }
+
+  .contact-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    margin-top: 32px;
+
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: white;
+    font-weight: 600;
+
+    transition: background 0.2s;
+  }
+
+  .contact-button:hover {
+    background: #1d4ed8;
+  }
+
+  .contact-details {
+    display: grid;
+    gap: 24px;
+  }
+
+  .contact-item {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+
+  .contact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+  }
+
+  .contact-item a,
+  .contact-item p {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .contact-item a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 900px) {
+    .contact-panel {
+      grid-template-columns: 1fr;
+      padding: 40px;
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-section {
+      padding: 64px 0;
+    }
+
+    .contact-panel {
+      padding: 24px;
+    }
+  }
+</style>

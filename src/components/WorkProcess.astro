@@ -1,0 +1,131 @@
+
+---
+import { workProcess } from "../data/workProcess";
+---
+
+<section
+  id="metodologia"
+  class="process-section"
+  aria-labelledby="process-title"
+>
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2 id="process-title">
+        De la idea al producto
+      </h2>
+
+      <p>
+        Un enfoque estructurado que acompaña
+        cada proyecto a lo largo de su ciclo
+        de desarrollo.
+      </p>
+
+    </div>
+
+    <ol class="process-grid">
+
+      {workProcess.map((step, index) => (
+        <li class="process-card">
+
+          <span class="step-number">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+
+          <h3>{step.title}</h3>
+
+          <p>{step.description}</p>
+
+        </li>
+      ))}
+
+    </ol>
+
+  </div>
+</section>
+
+<style>
+  .process-section {
+    padding: 100px 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .section-heading {
+    max-width: 720px;
+    margin-bottom: 48px;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+  }
+
+  .section-heading p {
+    margin-top: 16px;
+    font-size: 1.05rem;
+    color: var(--color-text-secondary);
+  }
+
+  .process-grid {
+    display: grid;
+    grid-template-columns:
+      repeat(5, minmax(0, 1fr));
+
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 24px;
+  }
+
+  .process-card {
+    border-top: 2px solid var(--color-primary);
+    padding-top: 24px;
+  }
+
+  .step-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+  }
+
+  .process-card h3 {
+    font-size: 1.15rem;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .process-card p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 1050px) {
+    .process-grid {
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 700px) {
+    .process-section {
+      padding: 64px 0;
+    }
+
+    .process-grid {
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 460px) {
+    .process-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
