@@ -1,7 +1,18 @@
 
 ---
 import ProjectCard from "./ProjectCard.astro";
-import { projects } from "../data/projects";
+import { getProjects } from "../i18n/localizedContent";
+import { getProfessionalCopy } from "../i18n/professional";
+import type { Language } from "../i18n/ui";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+
+const t = getProfessionalCopy(lang);
+const projects = getProjects(lang);
 ---
 
 <section
@@ -14,26 +25,25 @@ import { projects } from "../data/projects";
     <div class="section-heading">
 
       <h2 id="projects-title">
-        Proyectos destacados
+        {t.projects.title}
       </h2>
 
-      <p>
-        Una selección de proyectos que representan
-        mi experiencia en desarrollo de aplicaciones
-        móviles, integración de servicios y creación
-        de productos digitales.
-      </p>
+      <p>{t.projects.description}</p>
 
     </div>
 
     <div class="projects-grid">
       {projects.map((project) => (
-        <ProjectCard project={project} />
+        <ProjectCard
+          project={project}
+          lang={lang}
+        />
       ))}
     </div>
 
   </div>
 </section>
+
 
 <style>
   .projects-section {

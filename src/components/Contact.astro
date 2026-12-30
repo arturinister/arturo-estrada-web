@@ -1,7 +1,16 @@
 
 ---
 import { profile } from "../data/profile";
+import { getProfessionalCopy } from "../i18n/professional";
+import type { Language } from "../i18n/ui";
 
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+
+const t = getProfessionalCopy(lang);
 const contact = profile.contact;
 ---
 
@@ -17,15 +26,12 @@ const contact = profile.contact;
       <div class="contact-content">
 
         <h2 id="contact-title">
-          Construyamos algo
-          <span>extraordinario.</span>
+          {t.contact.title}
+          <span>{t.contact.subtitle}</span>
         </h2>
 
         <p class="description">
-          Si tienes una idea para una aplicación,
-          necesitas una solución digital personalizada
-          o deseas conversar sobre una colaboración
-          profesional, estaré encantado de conocerte.
+          {t.contact.description}
         </p>
 
         {contact.email && (
@@ -33,7 +39,7 @@ const contact = profile.contact;
             class="contact-button"
             href={`mailto:${contact.email}`}
           >
-            Hablemos
+            {t.contact.button}
             <span aria-hidden="true">↗</span>
           </a>
         )}
@@ -44,16 +50,21 @@ const contact = profile.contact;
 
         {contact.email && (
           <div class="contact-item">
-            <span class="label">Correo electrónico</span>
+
+            <span class="label">
+              {t.contact.email}
+            </span>
 
             <a href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
+
           </div>
         )}
 
         {contact.linkedinUrl && (
           <div class="contact-item">
+
             <span class="label">LinkedIn</span>
 
             <a
@@ -61,12 +72,14 @@ const contact = profile.contact;
               target="_blank"
               rel="noopener noreferrer"
             >
-              Conectar profesionalmente ↗
+              {t.contact.linkedin} ↗
             </a>
+
           </div>
         )}
 
         <div class="contact-item">
+
           <span class="label">GitHub</span>
 
           <a
@@ -74,13 +87,19 @@ const contact = profile.contact;
             target="_blank"
             rel="noopener noreferrer"
           >
-            Explorar mi código ↗
+            {t.contact.github} ↗
           </a>
+
         </div>
 
         <div class="contact-item">
-          <span class="label">Ubicación</span>
+
+          <span class="label">
+            {t.contact.location}
+          </span>
+
           <p>{profile.location}</p>
+
         </div>
 
       </div>
@@ -89,6 +108,7 @@ const contact = profile.contact;
 
   </div>
 </section>
+
 
 <style>
   .contact-section {

@@ -1,12 +1,15 @@
-
 ---
 import type { Project } from "../data/projects";
+import type { Language } from "../i18n/ui";
+import { getProfessionalCopy } from "../i18n/professional";
 
 interface Props {
   project: Project;
+  lang?: Language;
 }
 
-const { project } = Astro.props;
+const { project, lang = "es" } = Astro.props;
+const t = getProfessionalCopy(lang);
 ---
 
 <article class="project-card">
@@ -30,12 +33,12 @@ const { project } = Astro.props;
   <div class="project-details">
 
     <div>
-      <h4>Mi participación</h4>
+      <h4>{t.projects.contribution}</h4>
       <p>{project.contribution}</p>
     </div>
 
     <div>
-      <h4>Resultado</h4>
+      <h4>{t.projects.result}</h4>
       <p>{project.result}</p>
     </div>
 
@@ -54,7 +57,7 @@ const { project } = Astro.props;
       target="_blank"
       rel="noopener noreferrer"
     >
-      {project.linkLabel || "Ver proyecto"}
+      {project.linkLabel || t.projects.viewProject}
       <span aria-hidden="true">↗</span>
     </a>
   )}

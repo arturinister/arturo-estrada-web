@@ -1,7 +1,18 @@
 
 ---
 import ServiceCard from "./ServiceCard.astro";
-import { services } from "../data/services";
+import { getServices } from "../i18n/localizedContent";
+import { getProfessionalCopy } from "../i18n/professional";
+import type { Language } from "../i18n/ui";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+
+const t = getProfessionalCopy(lang);
+const services = getServices(lang);
 ---
 
 <section
@@ -14,14 +25,10 @@ import { services } from "../data/services";
     <div class="section-heading">
 
       <h2 id="services-title">
-        Soluciones digitales a la medida
+        {t.services.title}
       </h2>
 
-      <p>
-        Desarrollo de aplicaciones móviles y web
-        adaptadas a las necesidades de cada proyecto,
-        desde la idea inicial hasta su implementación.
-      </p>
+      <p>{t.services.description}</p>
 
     </div>
 
@@ -33,6 +40,7 @@ import { services } from "../data/services";
 
   </div>
 </section>
+
 
 <style>
   .services-section {

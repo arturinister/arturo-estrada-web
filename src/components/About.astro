@@ -1,14 +1,17 @@
 
 ---
-import { profile } from "../data/profile";
-import { career } from "../data/experience";
+import { getCareer } from "../i18n/localizedContent";
+import { getProfessionalCopy } from "../i18n/professional";
+import type { Language } from "../i18n/ui";
 
-const highlights = [
-  "Ingeniería y desarrollo de software",
-  "Desarrollo de aplicaciones móviles",
-  "Liderazgo y coordinación de equipos",
-  "Docencia universitaria e investigación"
-];
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+
+const t = getProfessionalCopy(lang);
+const career = getCareer(lang);
 ---
 
 <section
@@ -22,61 +25,42 @@ const highlights = [
 
       <div class="about-profile">
 
-        <p class="eyebrow">Perfil profesional</p>
+        <p class="eyebrow">
+          {t.about.eyebrow}
+        </p>
 
         <h2 id="about-title">
-          Tecnología, experiencia
-          <span>y visión de producto.</span>
+          {t.about.title}
+          <span>{t.about.subtitle}</span>
         </h2>
 
         <div class="biography">
 
-          <p>
-            Soy {profile.name}, Ingeniero de Sistemas
-            Informáticos y desarrollador de software
-            especializado en aplicaciones móviles.
-          </p>
-
-          <p>
-            Desde 2016 desarrollo productos para el
-            ecosistema Apple, combinando experiencia
-            técnica, creatividad y una visión orientada
-            a las necesidades de los usuarios.
-          </p>
-
-          <p>
-            Mi trayectoria incluye el desarrollo
-            independiente de aplicaciones, proyectos
-            institucionales, coordinación de equipos,
-            investigación aplicada y docencia
-            universitaria.
-          </p>
-
-          <p>
-            Mi enfoque consiste en transformar
-            requerimientos e ideas en soluciones
-            digitales funcionales, mantenibles
-            y orientadas a generar valor.
-          </p>
+          {t.about.biography.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
 
         </div>
 
         <ul class="highlights">
-          {highlights.map((highlight) => (
+
+          {t.about.highlights.map((highlight) => (
             <li>
               <span aria-hidden="true">✓</span>
               {highlight}
             </li>
           ))}
+
         </ul>
 
       </div>
 
       <div class="career">
 
-        <h3>Trayectoria profesional</h3>
+        <h3>{t.about.careerTitle}</h3>
 
         <ol class="timeline">
+
           {career.map((milestone) => (
             <li class="timeline-item">
 
@@ -102,6 +86,7 @@ const highlights = [
 
             </li>
           ))}
+
         </ol>
 
       </div>
@@ -110,6 +95,7 @@ const highlights = [
 
   </div>
 </section>
+
 
 <style>
   .about-section {

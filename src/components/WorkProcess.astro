@@ -1,6 +1,17 @@
 
 ---
-import { workProcess } from "../data/workProcess";
+import { getWorkProcess } from "../i18n/localizedContent";
+import { getProfessionalCopy } from "../i18n/professional";
+import type { Language } from "../i18n/ui";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+
+const t = getProfessionalCopy(lang);
+const workProcess = getWorkProcess(lang);
 ---
 
 <section
@@ -13,14 +24,10 @@ import { workProcess } from "../data/workProcess";
     <div class="section-heading">
 
       <h2 id="process-title">
-        De la idea al producto
+        {t.process.title}
       </h2>
 
-      <p>
-        Un enfoque estructurado que acompaña
-        cada proyecto a lo largo de su ciclo
-        de desarrollo.
-      </p>
+      <p>{t.process.description}</p>
 
     </div>
 
@@ -44,6 +51,7 @@ import { workProcess } from "../data/workProcess";
 
   </div>
 </section>
+
 
 <style>
   .process-section {
