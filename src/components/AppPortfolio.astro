@@ -4,6 +4,23 @@ import AppCard from "./AppCard.astro";
 import catalog from "../data/apps.json";
 import { profile } from "../data/profile";
 
+import type { Language } from "../i18n/ui";
+import { locales } from "../i18n/ui";
+
+import {
+  getCatalogCopy,
+  formatAvailableApps,
+  getCategoryLabel
+} from "../i18n/catalog";
+
+interface Props {
+  lang?: Language;
+}
+
+const { lang = "es" } = Astro.props;
+
+const t = getCatalogCopy(lang);
+
 const apps = catalog.apps;
 
 const categories = [
@@ -12,7 +29,12 @@ const categories = [
       .map((app) => app.category)
       .filter(Boolean)
   )
-].sort();
+].sort((a, b) =>
+  getCategoryLabel(a, lang).localeCompare(
+    getCategoryLabel(b, lang),
+    locales[lang]
+  )
+);
 ---
 
 <section
@@ -23,66 +45,81 @@ const categories = [
   <div class="container">
 
     <div class="section-heading">
+
       <h2 id="portfolio-title">
-        Mis aplicaciones
+        {t.title}
       </h2>
 
-      <p>
-        Explora mi catálogo de aplicaciones
-        disponibles en App Store.
-      </p>
+      <p>{t.description}</p>
+
     </div>
 
-    <div class="portfolio-controls" id="portfolio-controls" hidden>
+    <div
+      class="portfolio-controls"
+      id="portfolio-controls"
+      hidden
+    >
 
       <div class="control">
+
         <label for="app-search">
-          Buscar aplicaciones
+          {t.search}
         </label>
 
         <input
           type="search"
           id="app-search"
-          placeholder="Nombre de la aplicación..."
+          placeholder={t.searchPlaceholder}
         />
+
       </div>
 
       {categories.length > 1 && (
         <div class="control">
+
           <label for="app-category">
-            Categoría
+            {t.category}
           </label>
 
           <select id="app-category">
-            <option value="">Todas</option>
+
+            <option value="">
+              {t.allCategories}
+            </option>
 
             {categories.map((category) => (
               <option value={category}>
-                {category}
+                {getCategoryLabel(category, lang)}
               </option>
             ))}
+
           </select>
+
         </div>
       )}
 
       <div class="control">
+
         <label for="app-sort">
-          Ordenar por
+          {t.sortBy}
         </label>
 
         <select id="app-sort">
+
           <option value="released">
-            Últimos lanzamientos
+            {t.latestReleases}
           </option>
 
           <option value="updated">
-            Últimas actualizaciones
+            {t.recentlyUpdated}
           </option>
 
           <option value="name">
-            Nombre A-Z
+            {t.alphabetical}
           </option>
+
         </select>
+
       </div>
 
     </div>
@@ -92,7 +129,7 @@ const categories = [
       class="results-count"
       aria-live="polite"
     >
-      {apps.length} aplicaciones disponibles
+      {formatAvailableApps(lang, apps.length)}
     </p>
 
     <ul class="apps-grid" id="apps-grid">
@@ -105,19 +142,22 @@ const categories = [
           data-released={app.releaseDate}
           data-updated={app.updatedDate}
         >
-          <AppCard app={app} />
+
+          <AppCard app={app} lang={lang} />
+
         </li>
       ))}
 
     </ul>
 
     <div class="portfolio-actions">
+
       <button
         id="load-more-apps"
         type="button"
         hidden
       >
-        Mostrar más aplicaciones
+        {t.loadMore}
       </button>
 
       <a
@@ -126,43 +166,72 @@ const categories = [
         target="_blank"
         rel="noopener noreferrer"
       >
-        Ver mi perfil en App Store ↗
+        {t.viewProfile} ↗
       </a>
+
     </div>
 
     <p class="catalog-note">
-      Catálogo basado en la disponibilidad
-      de aplicaciones en App Store de Estados Unidos.
+      {t.note}
     </p>
 
   </div>
 </section>
 
 
+
+
 <script>
+  import { locales } from "../i18n/ui";
+
+  import {
+    formatCatalogResults
+  } from "../i18n/catalog";
+
   function initializePortfolio() {
     const pageSize = 12;
 
+    const lang =
+      document.documentElement.lang === "en"
+        ? "en"
+        : "es";
+
+    const locale = locales[lang];
+
     const grid =
-      document.querySelector<HTMLUListElement>("#apps-grid");
+      document.querySelector<HTMLUListElement>(
+        "#apps-grid"
+      );
 
     const searchInput =
-      document.querySelector<HTMLInputElement>("#app-search");
+      document.querySelector<HTMLInputElement>(
+        "#app-search"
+      );
 
     const sortSelect =
-      document.querySelector<HTMLSelectElement>("#app-sort");
+      document.querySelector<HTMLSelectElement>(
+        "#app-sort"
+      );
 
     const categorySelect =
-      document.querySelector<HTMLSelectElement>("#app-category");
+      document.querySelector<HTMLSelectElement>(
+        "#app-category"
+      );
 
     const loadMoreButton =
-      document.querySelector<HTMLButtonElement>("#load-more-apps");
+      document.querySelector<HTMLButtonElement>(
+        "#load-more-apps"
+      );
 
     const resultsCount =
-      document.querySelector<HTMLElement>("#app-results");
+      document.querySelector<HTMLElement>(
+        "#app-results"
+      );
 
     const controls =
-      document.querySelector<HTMLElement>("#portfolio-controls");
+      document.querySelector<HTMLElement>(
+        "#portfolio-controls"
+      );
 
     if (
       !grid ||
@@ -176,7 +245,16 @@ const categories = [
     }
 
     const items = Array.from(
-      grid.querySelectorAll<HTMLLIElement>(".app-item")
+      grid.querySelectorAll<HTMLLIElement>(
+        ".app-item"
+      )
+    );
+
+    const collator = new Intl.Collator(
+      locale,
+      {
+        sensitivity: "base"
+      }
     );
 
     let visibleCount = pageSize;
@@ -185,38 +263,49 @@ const categories = [
       return value
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
+        .toLocaleLowerCase(locale)
         .trim();
     }
 
     function timestamp(value?: string): number {
       const date = Date.parse(value || "");
+
       return Number.isNaN(date) ? 0 : date;
     }
 
     function render() {
-      const query = normalize(searchInput!.value);
-      const category = categorySelect?.value || "";
+      const query = normalize(
+        searchInput!.value
+      );
+
+      const category =
+        categorySelect?.value || "";
+
       const order = sortSelect!.value;
 
       const filtered = items.filter((item) => {
-        const name = normalize(item.dataset.name || "");
+        const name = normalize(
+          item.dataset.name || ""
+        );
 
-        const matchesSearch = name.includes(query);
+        const matchesSearch =
+          name.includes(query);
 
         const matchesCategory =
           !category ||
           item.dataset.category === category;
 
-        return matchesSearch && matchesCategory;
+        return (
+          matchesSearch &&
+          matchesCategory
+        );
       });
 
       filtered.sort((a, b) => {
         if (order === "name") {
-          return (a.dataset.name || "").localeCompare(
-            b.dataset.name || "",
-            "es",
-            { sensitivity: "base" }
+          return collator.compare(
+            a.dataset.name || "",
+            b.dataset.name || ""
           );
         }
 
@@ -253,9 +342,11 @@ const categories = [
       );
 
       resultsCount!.textContent =
-        filtered.length === 0
-          ? "No se encontraron aplicaciones."
-          : `Mostrando ${shown} de ${filtered.length} aplicaciones`;
+        formatCatalogResults(
+          lang,
+          shown,
+          filtered.length
+        );
 
       loadMoreButton!.hidden =
         shown >= filtered.length;
@@ -281,17 +372,22 @@ const categories = [
       resetAndRender
     );
 
-    loadMoreButton.addEventListener("click", () => {
-      visibleCount += pageSize;
-      render();
-    });
+    loadMoreButton.addEventListener(
+      "click",
+      () => {
+        visibleCount += pageSize;
+        render();
+      }
+    );
 
     controls.hidden = false;
+
     render();
   }
 
   initializePortfolio();
 </script>
+
 
 
 <style>

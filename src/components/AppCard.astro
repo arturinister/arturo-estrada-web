@@ -1,26 +1,46 @@
 
 ---
 import type catalog from "../data/apps.json";
+import type { Language } from "../i18n/ui";
+
+import { locales } from "../i18n/ui";
+
+import {
+  getCatalogCopy,
+  getDownloadLabel,
+  getCategoryLabel
+} from "../i18n/catalog";
 
 type App = (typeof catalog.apps)[number];
 
 interface Props {
   app: App;
+  lang?: Language;
 }
 
-const { app } = Astro.props;
+const { app, lang = "es" } = Astro.props;
 
-function formatDate(value: string): string {
-  if (!value || Number.isNaN(Date.parse(value))) {
-    return "No disponible";
-  }
+const t = getCatalogCopy(lang);
 
-  return new Intl.DateTimeFormat("es", {
+const badgeUrl =
+  `/badges/app-store-${lang}.svg`;
+
+const dateFormat = new Intl.DateTimeFormat(
+  locales[lang],
+  {
     day: "numeric",
     month: "short",
     year: "numeric",
     timeZone: "UTC"
-  }).format(new Date(value));
+  }
+);
+
+function formatDate(value: string): string {
+  if (!value || Number.isNaN(Date.parse(value))) {
+    return t.unavailable;
+  }
+
+  return dateFormat.format(new Date(value));
 }
 ---
 
@@ -39,27 +59,37 @@ function formatDate(value: string): string {
   )}
 
   <div class="app-info">
+
     <h3>{app.name}</h3>
 
     <p class="category">
-      {app.category}
+      {getCategoryLabel(app.category, lang)}
     </p>
+
   </div>
 
   <div class="app-dates">
+
     <p>
-      <span>Publicación</span>
+
+      <span>{t.releaseDate}</span>
+
       <time datetime={app.releaseDate}>
         {formatDate(app.releaseDate)}
       </time>
+
     </p>
 
     <p>
-      <span>Actualización</span>
+
+      <span>{t.updatedDate}</span>
+
       <time datetime={app.updatedDate}>
         {formatDate(app.updatedDate)}
       </time>
+
     </p>
+
   </div>
 
   <a
@@ -67,17 +97,20 @@ function formatDate(value: string): string {
     href={app.appStoreUrl}
     target="_blank"
     rel="noopener noreferrer"
-    aria-label={`Descargar ${app.name} en App Store`}
+    aria-label={getDownloadLabel(lang, app.name)}
   >
+
     <img
-      src="/badges/app-store-es.svg"
-      alt="Descargar en App Store"
+      src={badgeUrl}
+      alt={t.download}
       class="store-badge"
       loading="lazy"
     />
+
   </a>
 
 </article>
+
 
 <style>
   .app-card {
